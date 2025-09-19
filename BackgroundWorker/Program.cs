@@ -1,10 +1,9 @@
-﻿using BackgroundWorker;
-using BackgroundWorker.Abstractions;
-using BackgroundWorker.Options;
-using BackgroundWorker.Services;
-using AWSSDK;
-using Amazon.SQS;
-using BackgroundWorker.AWSExtentions;
+﻿using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Configuration;
+using Sahil.Core.AWS.SQS.DependancyExtensions;
+using System;
+using Microsoft.Extensions.DependencyInjection;
+using BackgroundWorker;
 
 IHost host = Host.CreateDefaultBuilder(args)
     .ConfigureHostConfiguration(configurationBuilder =>
@@ -13,13 +12,11 @@ IHost host = Host.CreateDefaultBuilder(args)
     })
     .ConfigureServices((context, services) =>
     {
+        services.ConfigureCoreAWSOptions(context.Configuration);
+        services.ConfigureCoreSQS();
+
         services.AddHostedService<SQSBackgroundWorker>();
 
-        services.AddSingleton<ISQSService, SQSService>();
-
-        //services.Configure<SQSOptions>(context.Configuration.GetSection("SqsOptions"));
-
-        services.ConfigureAWSServices(context.Configuration);
     })
     .Build();
 

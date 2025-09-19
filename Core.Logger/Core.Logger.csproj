@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <PackageId>Sahil.08.28.22.001.Test</PackageId>
+    <Version>1.1.0</Version>
+    <Authors>sahil_ramanuj</Authors>
+    <Company>sahil_ramanj</Company>
+  </PropertyGroup>
+</Project>

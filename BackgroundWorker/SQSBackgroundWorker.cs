@@ -1,4 +1,11 @@
-﻿using BackgroundWorker.Abstractions;
+﻿using System;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Sahil.Core.AWS.SQS.Abstractions;
 
 namespace BackgroundWorker;
 
@@ -29,7 +36,7 @@ public class SQSBackgroundWorker : BackgroundService
                 continue;
             }
 
-            foreach(var message in RecieveMessageResponse.Messages)
+            foreach (var message in RecieveMessageResponse.Messages)
             {
                 var content = message.Body;
                 logger.LogInformation($"Message recieved: {content}");
